@@ -1,0 +1,207 @@
+
+{% extends 'travel/base.html' %}
+
+{% block title %}GoKart | My Bookings{% endblock %}
+
+{% block content %}
+<style>
+.booking-page {
+    background: #f4f7fb;
+    color: #203047;
+    padding: 38px 20px 55px;
+    min-height: 70vh;
+}
+.booking-container {
+    max-width: 1150px;
+    margin: auto;
+}
+.booking-hero {
+    background: linear-gradient(135deg, #10243a, #24647c);
+    color: white;
+    border-radius: 16px;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 26px;
+}
+.booking-hero h1 {
+    margin: 0 0 9px;
+    font-size: 30px;
+}
+.booking-hero p {
+    margin: 0;
+    color: #e0edf4;
+}
+.gk-btn {
+    display: inline-block;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 8px;
+    background: #00a88f;
+    color: white;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .2s;
+}
+.gk-btn:hover {
+    background: #008875;
+    color: white;
+    transform: translateY(-1px);
+}
+.booking-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 6px 24px rgba(16, 36, 58, .07);
+}
+.booking-card h2 {
+    color: #10243a;
+    margin: 0 0 20px;
+    font-size: 22px;
+}
+.booking-table-wrap {
+    overflow-x: auto;
+}
+.booking-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.booking-table th {
+    text-align: left;
+    padding: 14px 12px;
+    background: #edf4f7;
+    color: #10243a;
+    font-size: 12px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.booking-table td {
+    padding: 16px 12px;
+    border-bottom: 1px solid #e8edf3;
+    vertical-align: middle;
+}
+.booking-table tbody tr:hover {
+    background: #f8fbfc;
+}
+.booking-id {
+    color: #008875;
+    font-weight: bold;
+}
+.booking-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.action-link {
+    display: inline-block;
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+}
+.edit-link {
+    background: #e5f5f1;
+    color: #007965;
+}
+.delete-link {
+    background: #fff0f0;
+    color: #bd3838;
+}
+.empty-bookings {
+    text-align: center;
+    padding: 42px 12px;
+}
+.empty-bookings h3 {
+    color: #10243a;
+}
+.empty-bookings p {
+    color: #64748b;
+    margin-bottom: 22px;
+}
+@media (max-width: 650px) {
+    .booking-hero { padding: 23px; }
+    .booking-hero h1 { font-size: 25px; }
+    .booking-card { padding: 15px; }
+}
+</style>
+
+<div class="booking-page">
+    <div class="booking-container">
+
+        <header class="booking-hero">
+            <div>
+                <h1>My Bookings</h1>
+                <p>Your next adventure starts here.</p>
+            </div>
+            <a href="{% url 'booking_create' %}" class="gk-btn">
+                + New Booking
+            </a>
+        </header>
+
+        <section class="booking-card">
+            <h2>Your Travel Adventures</h2>
+
+            {% if bookings %}
+                <div class="booking-table-wrap">
+                    <table class="booking-table">
+                        <thead>
+                            <tr>
+                                <th>Booking</th>
+                                <th>Package</th>
+                                <th>Destination</th>
+                                <th>Travel Date</th>
+                                <th>Travelers</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for booking in bookings %}
+                                <tr>
+                                    <td class="booking-id">#{{ booking.pk }}</td>
+                                    <td>{{ booking.get_package_display|default:booking.package }}</td>
+                                    <td>{{ booking.destination }}</td>
+                                    <td>{{ booking.travel_date|date:"d M Y" }}</td>
+                                    <td>{{ booking.travelers }}</td>
+                                    <td>{{ booking.get_status_display|default:booking.status }}</td>
+                                    <td>
+                                        <div class="booking-actions">
+                                            <a class="action-link edit-link"
+                                               href="{% url 'booking_update' booking.pk %}">
+                                                Edit
+                                            </a>
+                                            <a class="action-link delete-link"
+                                               href="{% url 'booking_delete' booking.pk %}">
+                                                Cancel
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="empty-bookings">
+                    <h3>No bookings yet</h3>
+                    <p>Your next adventure is waiting for you.</p>
+                    <a href="{% url 'booking_create' %}" class="gk-btn">
+                        Book Your First Adventure
+                    </a>
+                </div>
+            {% endif %}
+        </section>
+
+    </div>
+</div>
+<nav aria-label="Booking pages" style="display:flex;justify-content:center;gap:12px;align-items:center;padding:22px;flex-wrap:wrap">
+  {% if bookings.has_previous %}<a class="gk-btn" href="?page={{ bookings.previous_page_number }}">← Previous</a>{% endif %}
+  <span>Page {{ bookings.number }} of {{ bookings.paginator.num_pages }} · Showing {{ bookings.start_index|default:0 }}–{{ bookings.end_index|default:0 }} of {{ booking_total }} bookings</span>
+  {% if bookings.has_next %}<a class="gk-btn" href="?page={{ bookings.next_page_number }}">Next →</a>{% endif %}
+</nav>
+{% endblock %}

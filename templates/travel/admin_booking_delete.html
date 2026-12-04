@@ -1,0 +1,14 @@
+{% extends 'travel/base.html' %}
+{% block title %}GoKart | Delete Booking{% endblock %}
+{% block content %}
+<div style="max-width:650px;margin:55px auto;padding:30px 20px">
+<section style="background:white;padding:32px;border-radius:16px;text-align:center;box-shadow:0 6px 24px rgba(16,36,58,.08);color:#203047">
+<h1>Delete Booking #{{ booking.pk }}?</h1>
+<p>Customer: <strong>{{ booking.customer.username }}</strong></p>
+<p>{{ booking.get_package_display|default:booking.package }} — {{ booking.destination }}</p>
+<p>This action cannot be undone.</p>
+<form method="post">{% csrf_token %}
+<button type="submit" style="padding:12px 18px;border:0;border-radius:8px;background:#c83f45;color:white;font-weight:bold;cursor:pointer">Delete booking</button>
+<a href="{% url 'admin_booking_list' %}" style="display:inline-block;padding:12px 18px;border-radius:8px;background:#e9eff5;color:#203047;text-decoration:none;font-weight:bold;margin-left:8px">Cancel</a>
+</form></section></div>
+{% endblock %}

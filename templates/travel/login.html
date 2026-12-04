@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - TravelAdventure</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+
+            min-height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            font-family: Arial, Helvetica, sans-serif;
+
+            background:
+                linear-gradient(
+                    rgba(0, 45, 30, 0.78),
+                    rgba(0, 45, 30, 0.78)
+                ),
+
+                url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85")
+
+                center / cover no-repeat;
+
+            padding: 20px;
+
+        }
+
+
+        .login-container {
+
+            width: 100%;
+
+            max-width: 460px;
+
+            background: white;
+
+            padding: 45px;
+
+            border-radius: 22px;
+
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.35);
+
+        }
+
+
+        .logo {
+
+            text-align: center;
+
+            font-size: 32px;
+
+            font-weight: bold;
+
+            color: #17633f;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .logo span {
+
+            color: #d99500;
+
+        }
+
+
+        h2 {
+
+            text-align: center;
+
+            color: #25352b;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .subtitle {
+
+            text-align: center;
+
+            color: #718078;
+
+            margin-bottom: 28px;
+
+        }
+
+
+        .message {
+
+            padding: 12px;
+
+            border-radius: 8px;
+
+            margin-bottom: 18px;
+
+            text-align: center;
+
+            font-weight: bold;
+
+        }
+
+
+        .message.success {
+
+            background: #e5f6e9;
+
+            color: #188038;
+
+        }
+
+
+        .message.error {
+
+            background: #ffe9e7;
+
+            color: #c62828;
+
+        }
+
+
+        .form-group {
+
+            margin-bottom: 20px;
+
+        }
+
+
+        label {
+
+            display: block;
+
+            font-weight: bold;
+
+            color: #25352b;
+
+            margin-bottom: 7px;
+
+        }
+
+
+        input {
+
+            width: 100%;
+
+            padding: 14px;
+
+            border: 1px solid #ccd9d0;
+
+            border-radius: 9px;
+
+            font-size: 15px;
+
+            outline: none;
+
+        }
+
+
+        input:focus {
+
+            border-color: #17633f;
+
+            box-shadow:
+                0 0 0 2px rgba(23, 99, 63, 0.10);
+
+        }
+
+
+        .login-button {
+
+            width: 100%;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 30px;
+
+            background: #17633f;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            margin-top: 5px;
+
+        }
+
+
+        .login-button:hover {
+
+            background: #0f4d30;
+
+        }
+
+
+        .links {
+
+            text-align: center;
+
+            margin-top: 22px;
+
+            line-height: 2;
+
+        }
+
+
+        .links a {
+
+            color: #17633f;
+
+            font-weight: bold;
+
+            text-decoration: none;
+
+        }
+
+
+        .links a:hover {
+
+            color: #d99500;
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .login-container {
+
+                padding: 30px 22px;
+
+            }
+
+            .logo {
+
+                font-size: 27px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="login-container">
+
+
+        <!-- LOGO -->
+
+        <div class="logo">
+
+            Travel<span>Adventure</span>
+
+        </div>
+
+
+        <!-- HEADING -->
+
+        <h2>
+
+            Welcome Back!
+
+        </h2>
+
+
+        <p class="subtitle">
+
+            Login to continue your travel adventure.
+
+        </p>
+
+
+        <!-- DJANGO MESSAGES -->
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="message
+
+                    {% if message.tags == 'error' %}
+
+                        error
+
+                    {% elif message.tags == 'success' %}
+
+                        success
+
+                    {% endif %}
+
+                ">
+
+                    {{ message }}
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+
+        <!-- LOGIN FORM -->
+
+        <form method="POST" action="{% url 'login' %}">
+
+            {% csrf_token %}
+
+
+            <div class="form-group">
+
+                <label for="username">
+
+                    Username
+
+                </label>
+
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter your username"
+                    required
+                    autofocus
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="password">
+
+                    Password
+
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="login-button"
+            >
+
+                Login
+
+            </button>
+
+        </form>
+
+
+        <!-- LINKS -->
+
+        <div class="links">
+
+            <p>
+
+                Don't have an account?
+
+                <a href="{% url 'register' %}">
+
+                    Create Account
+
+                </a>
+
+            </p>
+
+
+            <p>
+
+                <a href="{% url 'home' %}">
+
+                    ← Back to Home
+
+                </a>
+
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+</body>
+
+</html>

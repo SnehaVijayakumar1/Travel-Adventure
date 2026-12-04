@@ -1,0 +1,125 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TravelAdventure | GoKart{% endblock %}</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f7fb;
+            color: #203047;
+        }
+
+        .site-header {
+            background: #10243a;
+            color: white;
+            padding: 17px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .site-logo {
+            color: white;
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .site-logo span {
+            color: #00c2a0;
+        }
+
+        .site-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .site-nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .site-nav a:hover {
+            color: #00c2a0;
+        }
+
+        .site-footer {
+            text-align: center;
+            padding: 22px 15px;
+            background: #10243a;
+            color: #d3dfeb;
+            font-size: 13px;
+        }
+
+        .messages {
+            max-width: 1100px;
+            margin: 15px auto;
+            padding: 0 20px;
+        }
+
+        .message {
+            background: #e5f5f1;
+            color: #007965;
+            padding: 13px 16px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .site-header {
+                padding: 16px 20px;
+            }
+
+            .site-nav {
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <a href="/" class="site-logo">
+            Travel<span>Adventure</span>
+        </a>
+
+        <nav class="site-nav">
+            <a href="/">Home</a>
+            <a href="/bookings/">My Bookings</a>
+            {% if user.is_authenticated %}<a href="{% url 'profile' %}">My Profile</a>{% else %}<a href="{% url 'login' %}">Login</a>{% endif %}
+            {% if user.is_staff %}<a href="{% url 'admin_booking_list' %}">Booking Management</a>{% endif %}
+        </nav>
+    </header>
+
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        © 2026 TravelAdventure | GoKart. All rights reserved.
+    </footer>
+</body>
+</html>

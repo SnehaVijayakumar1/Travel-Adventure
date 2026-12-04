@@ -1,0 +1,61 @@
+{% extends 'travel/base.html' %}
+
+{% block title %}GoKart | Booking Management Center{% endblock %}
+
+{% block content %}
+<style>
+.admin-bookings { max-width: 1200px; margin: 38px auto 55px; padding: 0 20px; color: #203047; }
+.admin-hero { padding: 30px; border-radius: 16px; color: white; background: linear-gradient(135deg,#10243a,#24647c); margin-bottom: 24px; }
+.admin-hero h1 { margin: 0 0 8px; }
+.admin-hero p { margin: 0; color: #e0edf4; }
+.admin-card { background: white; border-radius: 15px; padding: 24px; box-shadow: 0 6px 24px rgba(16,36,58,.07); overflow-x: auto; }
+.admin-table { width: 100%; border-collapse: collapse; }
+.admin-table th { text-align: left; padding: 13px; background: #edf4f7; font-size: 12px; text-transform: uppercase; white-space: nowrap; }
+.admin-table td { padding: 14px 13px; border-bottom: 1px solid #e8edf3; }
+.admin-table tr:hover { background: #f8fbfc; }
+.admin-link { color: #007965; font-weight: bold; }
+.admin-empty { text-align: center; padding: 36px 10px; color: #64748b; }
+.admin-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:20px}.summary-card{background:white;border-radius:12px;padding:17px 20px;box-shadow:0 4px 16px rgba(16,36,58,.06)}.summary-card strong{display:block;font-size:25px;color:#10243a}.summary-card span{font-size:13px;color:#64748b}.page-button{padding:8px 12px;background:#edf4f7;border-radius:6px;text-decoration:none}
+</style>
+<div class="admin-bookings">
+  <header class="admin-hero">
+    <h1>Booking Management Center</h1>
+    <p>Review all customer travel bookings and their current status. The totals below include every booking, across all pages.</p>
+  </header>
+  <section class="admin-summary" aria-label="Booking totals">
+    <div class="summary-card"><strong>{{ booking_total }}</strong><span>Total bookings</span></div>
+    <div class="summary-card"><strong>{{ pending_total }}</strong><span>Pending</span></div>
+    <div class="summary-card"><strong>{{ confirmed_total }}</strong><span>Confirmed</span></div>
+    <div class="summary-card"><strong>{{ cancelled_total }}</strong><span>Cancelled</span></div>
+  </section>
+  <section class="admin-card">
+    {% if bookings %}
+    <table class="admin-table">
+      <thead><tr><th>ID</th><th>Customer</th><th>Package</th><th>Destination</th><th>Travel date</th><th>Travelers</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead>
+      <tbody>
+      {% for booking in bookings %}
+        <tr>
+          <td>#{{ booking.pk }}</td>
+          <td>{{ booking.customer.username }}</td>
+          <td>{{ booking.get_package_display|default:booking.package }}</td>
+          <td>{{ booking.destination }}</td>
+          <td>{{ booking.travel_date|date:"d M Y" }}</td>
+          <td>{{ booking.travelers }}</td>
+          <td>{{ booking.get_status_display|default:booking.status }}</td>
+          <td>{{ booking.created_at|date:"d M Y" }}</td><td><a class="admin-link" href="{% url 'admin_booking_update' booking.pk %}">Edit</a> · <a class="admin-link" href="{% url 'admin_booking_delete' booking.pk %}">Delete</a></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+      <div class="admin-empty"><h3>No bookings yet</h3><p>Customer bookings will appear here.</p></div>
+    {% endif %}
+    <p style="margin-top:22px;display:flex;gap:18px;flex-wrap:wrap"><a class="admin-link" href="{% url 'admin_booking_create' %}">+ Create booking</a></p>
+  </section>
+</div>
+<nav aria-label="Booking pages" style="display:flex;justify-content:center;gap:12px;align-items:center;padding:22px;flex-wrap:wrap">
+  {% if bookings.has_previous %}<a class="admin-link page-button" href="?page={{ bookings.previous_page_number }}">← Previous</a>{% endif %}
+  <span>Page {{ bookings.number }} of {{ bookings.paginator.num_pages }} · Showing {{ bookings.start_index|default:0 }}–{{ bookings.end_index|default:0 }} of {{ booking_total }} bookings</span>
+  {% if bookings.has_next %}<a class="admin-link page-button" href="?page={{ bookings.next_page_number }}">Next →</a>{% endif %}
+</nav>
+{% endblock %}

@@ -1,0 +1,182 @@
+
+{% extends 'travel/base.html' %}
+
+{% block title %}GoKart | {{ page_title }}{% endblock %}
+
+{% block content %}
+<style>
+.booking-form-page {
+    background: #f4f7fb;
+    padding: 38px 20px 55px;
+    min-height: 70vh;
+    color: #203047;
+}
+.booking-form-container {
+    max-width: 850px;
+    margin: auto;
+}
+.form-hero {
+    background: linear-gradient(135deg, #10243a, #24647c);
+    color: white;
+    padding: 28px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+.form-hero h1 {
+    margin: 0 0 8px;
+    font-size: 29px;
+}
+.form-hero p {
+    margin: 0;
+    color: #e0edf4;
+}
+.form-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 6px 24px rgba(16, 36, 58, .07);
+}
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+.form-field {
+    min-width: 0;
+}
+.form-field.full-width {
+    grid-column: 1 / -1;
+}
+.form-field label {
+    display: block;
+    color: #203047;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+.form-control,
+.form-field input,
+.form-field select,
+.form-field textarea {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid #d7e0e9;
+    border-radius: 8px;
+    background: #fff;
+    color: #203047;
+    font: inherit;
+}
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    outline: none;
+    border-color: #00a88f;
+    box-shadow: 0 0 0 3px rgba(0, 168, 143, .12);
+}
+.field-errors,
+.form-errors {
+    color: #bd3838;
+    font-size: 13px;
+    margin-top: 6px;
+}
+.form-help {
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 5px;
+}
+.form-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 26px;
+}
+.gk-btn {
+    display: inline-block;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 8px;
+    background: #00a88f;
+    color: white;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+.gk-btn:hover {
+    background: #008875;
+    color: white;
+}
+.gk-btn-secondary {
+    background: #e9eff5;
+    color: #203047;
+}
+.gk-btn-secondary:hover {
+    background: #dbe5ee;
+    color: #203047;
+}
+@media (max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .form-field.full-width { grid-column: auto; }
+    .form-card { padding: 20px; }
+}
+</style>
+
+<div class="booking-form-page">
+    <div class="booking-form-container">
+
+        <header class="form-hero">
+            <h1>{{ page_title }}</h1>
+            <p>Plan your journey with GoKart TravelAdventure.</p>
+        </header>
+
+        <section class="form-card">
+            <form method="post">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="form-errors">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <div class="form-grid">
+                    {% for field in form %}
+                        <div class="form-field {% if field.name == 'special_requests' %}full-width{% endif %}">
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                                {% if field.field.required %}*{% endif %}
+                            </label>
+
+                            {{ field }}
+
+                            {% if field.help_text %}
+                                <div class="form-help">{{ field.help_text }}</div>
+                            {% endif %}
+
+                            {% if field.errors %}
+                                <div class="field-errors">
+                                    {{ field.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="gk-btn">
+                        {{ button_text|default:"Save Booking" }}
+                    </button>
+
+                    <a href="{% url 'booking_list' %}"
+                       class="gk-btn gk-btn-secondary">
+                        Back to Bookings
+                    </a>
+                </div>
+            </form>
+        </section>
+
+    </div>
+</div>
+{% endblock %}

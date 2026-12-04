@@ -1,0 +1,1 @@
+"""TravelAdventure Django project package."""

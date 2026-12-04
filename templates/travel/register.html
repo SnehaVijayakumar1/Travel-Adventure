@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register - TravelAdventure</title>
+
+
+    <style>
+
+        /* =========================================
+           RESET
+           ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        /* =========================================
+           BODY
+           ========================================= */
+
+        body {
+
+            min-height: 100vh;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-family: Arial, Helvetica, sans-serif;
+
+            background:
+                linear-gradient(
+                    rgba(0, 45, 30, 0.78),
+                    rgba(0, 45, 30, 0.78)
+                ),
+                url("https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1800&q=85")
+                center / cover no-repeat;
+
+            padding: 20px;
+
+        }
+
+
+        /* =========================================
+           REGISTER CONTAINER
+           ========================================= */
+
+        .register-container {
+
+            width: 100%;
+
+            max-width: 480px;
+
+            background: white;
+
+            padding: 42px;
+
+            border-radius: 22px;
+
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.35);
+
+        }
+
+
+        /* =========================================
+           LOGO
+           ========================================= */
+
+        .logo {
+
+            text-align: center;
+
+            font-size: 32px;
+
+            font-weight: bold;
+
+            color: #17633f;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .logo span {
+
+            color: #d99500;
+
+        }
+
+
+        /* =========================================
+           HEADING
+           ========================================= */
+
+        h2 {
+
+            text-align: center;
+
+            color: #25352b;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .subtitle {
+
+            text-align: center;
+
+            color: #718078;
+
+            margin-bottom: 28px;
+
+        }
+
+
+        /* =========================================
+           FORM GROUP
+           ========================================= */
+
+        .form-group {
+
+            margin-bottom: 18px;
+
+        }
+
+
+        /* =========================================
+           LABEL
+           ========================================= */
+
+        label {
+
+            display: block;
+
+            font-weight: bold;
+
+            color: #25352b;
+
+            margin-bottom: 7px;
+
+        }
+
+
+        /* =========================================
+           INPUT
+           ========================================= */
+
+        input {
+
+            width: 100%;
+
+            padding: 13px;
+
+            border: 1px solid #ccd9d0;
+
+            border-radius: 9px;
+
+            font-size: 15px;
+
+            outline: none;
+
+            transition: 0.3s;
+
+        }
+
+
+        input:focus {
+
+            border-color: #17633f;
+
+            box-shadow:
+                0 0 0 2px rgba(23, 99, 63, 0.10);
+
+        }
+
+
+        /* =========================================
+           PASSWORD NOTE
+           ========================================= */
+
+        .password-note {
+
+            font-size: 12px;
+
+            color: #718078;
+
+            margin-top: 5px;
+
+        }
+
+
+        /* =========================================
+           BUTTON
+           ========================================= */
+
+        .btn {
+
+            width: 100%;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 30px;
+
+            background: #17633f;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            margin-top: 5px;
+
+            transition: 0.3s;
+
+        }
+
+
+        .btn:hover {
+
+            background: #0f4d30;
+
+            transform: translateY(-2px);
+
+        }
+
+
+        /* =========================================
+           DJANGO MESSAGE
+           ========================================= */
+
+        .message {
+
+            padding: 12px;
+
+            border-radius: 8px;
+
+            margin-bottom: 18px;
+
+            text-align: center;
+
+            font-weight: bold;
+
+        }
+
+
+        .message.error {
+
+            background: #ffe9e7;
+
+            color: #c62828;
+
+        }
+
+
+        .message.success {
+
+            background: #e5f6e9;
+
+            color: #188038;
+
+        }
+
+
+        /* =========================================
+           LINKS
+           ========================================= */
+
+        .links {
+
+            text-align: center;
+
+            margin-top: 22px;
+
+            line-height: 2;
+
+        }
+
+
+        .links a {
+
+            color: #17633f;
+
+            font-weight: bold;
+
+            text-decoration: none;
+
+            transition: 0.3s;
+
+        }
+
+
+        .links a:hover {
+
+            color: #d99500;
+
+        }
+
+
+        /* =========================================
+           MOBILE
+           ========================================= */
+
+        @media (max-width: 600px) {
+
+            .register-container {
+
+                padding: 30px 22px;
+
+            }
+
+
+            .logo {
+
+                font-size: 27px;
+
+            }
+
+
+            h2 {
+
+                font-size: 24px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         REGISTER BOX
+         ========================================= -->
+
+    <div class="register-container">
+
+
+        <!-- LOGO -->
+
+        <div class="logo">
+
+            Travel<span>Adventure</span>
+
+        </div>
+
+
+        <!-- TITLE -->
+
+        <h2>
+
+            Create Your Account
+
+        </h2>
+
+
+        <p class="subtitle">
+
+            Join us and start your travel adventure.
+
+        </p>
+
+
+
+        <!-- =========================================
+             DJANGO MESSAGES
+
+             These appear ONLY when Django sends
+             a message from views.py.
+             ========================================= -->
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="message
+                    {% if message.tags == 'error' %}
+                        error
+                    {% elif message.tags == 'success' %}
+                        success
+                    {% endif %}
+                ">
+
+                    {{ message }}
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+
+
+        <!-- =========================================
+             REGISTER FORM
+             ========================================= -->
+
+        <form
+            method="POST"
+            action="{% url 'register' %}"
+            onsubmit="return validateForm()"
+        >
+
+            {% csrf_token %}
+            {% if form.errors %}<div class="server-errors" role="alert">{% for field in form %}{% for error in field.errors %}<p>{{ error }}</p>{% endfor %}{% endfor %}{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
+
+
+            <!-- USERNAME -->
+
+            <div class="form-group">
+
+                <label for="username">
+
+                    Username
+
+                </label>
+
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Choose a username"
+                    required
+                    autocomplete="username"
+                >
+
+            </div>
+
+
+            <!-- EMAIL -->
+
+            <div class="form-group">
+
+                <label for="email">
+
+                    Email
+
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                    autocomplete="email"
+                >
+
+            </div>
+
+
+            <!-- PASSWORD -->
+
+            <div class="form-group">
+
+                <label for="password">
+
+                    Password
+
+                </label>
+
+                <input
+                    type="password"
+                    id="password1"
+                    name="password1"
+                    placeholder="Create a password"
+                    required
+                    autocomplete="new-password"
+                >
+
+                <div class="password-note">
+
+                    Password must contain at least 6 characters.
+
+                </div>
+
+            </div>
+
+
+            <!-- CONFIRM PASSWORD -->
+
+            <div class="form-group">
+
+                <label for="confirm_password">
+
+                    Confirm Password
+
+                </label>
+
+                <input
+                    type="password"
+                    id="confirm_password"
+                    name="password2"
+                    placeholder="Enter your password again"
+                    required
+                    autocomplete="new-password"
+                >
+
+            </div>
+
+
+            <!-- REGISTER BUTTON -->
+
+            <button
+                type="submit"
+                class="btn"
+            >
+
+                Create Account
+
+            </button>
+
+        </form>
+
+
+
+        <!-- =========================================
+             LINKS
+             ========================================= -->
+
+        <div class="links">
+
+            <p>
+
+                Already have an account?
+
+                <a href="{% url 'login' %}">
+
+                    Login
+
+                </a>
+
+            </p>
+
+
+            <p>
+
+                <a href="{% url 'home' %}">
+
+                    ← Back to Home
+
+                </a>
+
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =========================================
+         JAVASCRIPT VALIDATION
+         ========================================= -->
+
+    <script>
+
+        function validateForm() {
+
+            const password =
+                document.getElementById("password1").value;
+
+            const confirmPassword =
+                document.getElementById("confirm_password").value;
+
+
+            /* Check password length */
+
+            if (password.length < 6) {
+
+                alert(
+                    "Password must contain at least 6 characters."
+                );
+
+                return false;
+
+            }
+
+
+            /* Check whether passwords match */
+
+            if (password !== confirmPassword) {
+
+                alert(
+                    "Passwords do not match."
+                );
+
+                return false;
+
+            }
+
+
+            /* Everything is correct */
+
+            return true;
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>

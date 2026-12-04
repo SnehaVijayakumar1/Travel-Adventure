@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: travel-adventure-django
+    runtime: python
+    plan: starter
+    buildCommand: ./build.sh
+    startCommand: gunicorn travel_project.wsgi:application
+    disk:
+      name: travel-media
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: DJANGO_ALLOWED_HOSTS
+        value: .onrender.com
+      - key: DJANGO_CSRF_TRUSTED_ORIGINS
+        value: https://*.onrender.com
+      - key: MEDIA_ROOT
+        value: /var/data/media
+      - key: DATABASE_URL
+        sync: false

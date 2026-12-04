@@ -1,0 +1,28 @@
+{% extends 'travel/base.html' %}
+{% block title %}GoKart | {{ page_title }}{% endblock %}
+{% block content %}
+<style>
+.admin-form-wrap{max-width:850px;margin:38px auto 55px;padding:0 20px;color:#203047}
+.admin-form-hero{padding:28px;border-radius:15px;color:white;background:linear-gradient(135deg,#10243a,#24647c);margin-bottom:24px}
+.admin-form-card{background:white;padding:28px;border-radius:15px;box-shadow:0 6px 24px rgba(16,36,58,.07)}
+.admin-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.admin-form-grid p{margin:0;min-width:0}.admin-form-grid label{display:block;font-weight:700;margin-bottom:7px}
+.admin-form-grid input,.admin-form-grid select,.admin-form-grid textarea{box-sizing:border-box;width:100%;padding:11px;border:1px solid #d7e0e9;border-radius:8px;font:inherit}
+.admin-btn{display:inline-block;padding:12px 18px;border:0;border-radius:8px;background:#00a88f;color:white;font-weight:700;text-decoration:none;cursor:pointer;margin-top:22px}
+.admin-btn.secondary{background:#e9eff5;color:#203047;margin-left:8px}
+@media(max-width:600px){.admin-form-grid{grid-template-columns:1fr}}
+</style>
+<div class="admin-form-wrap">
+<header class="admin-form-hero"><h1>{{ page_title }}</h1><p>Manage booking details and status.</p></header>
+<section class="admin-form-card">
+<form method="post">{% csrf_token %}
+{% if form.non_field_errors %}{{ form.non_field_errors }}{% endif %}
+<div class="admin-form-grid">
+{% for field in form %}
+<p><label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>{{ field }}{% if field.errors %}<span style="color:#bd3838">{{ field.errors }}</span>{% endif %}</p>
+{% endfor %}
+</div>
+<button class="admin-btn" type="submit">{{ button_text }}</button>
+<a class="admin-btn secondary" href="{% url 'admin_booking_list' %}">Back to management</a>
+</form></section></div>
+{% endblock %}

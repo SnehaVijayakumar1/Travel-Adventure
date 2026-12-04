@@ -1,0 +1,118 @@
+
+{% extends 'travel/base.html' %}
+
+{% block title %}GoKart | Cancel Booking{% endblock %}
+
+{% block content %}
+<style>
+.delete-page {
+    background: #f4f7fb;
+    padding: 50px 20px;
+    min-height: 65vh;
+    color: #203047;
+}
+.delete-card {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 35px;
+    background: white;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 6px 24px rgba(16, 36, 58, .08);
+}
+.delete-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff0f0;
+    color: #bd3838;
+    font-size: 30px;
+}
+.delete-card h1 {
+    color: #10243a;
+    margin: 0 0 12px;
+    font-size: 27px;
+}
+.delete-card p {
+    color: #64748b;
+    line-height: 1.7;
+}
+.booking-summary {
+    background: #f4f7fb;
+    border-radius: 10px;
+    padding: 16px;
+    margin: 22px 0;
+    text-align: left;
+}
+.booking-summary p {
+    margin: 5px 0;
+    color: #203047;
+}
+.delete-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+.gk-btn {
+    display: inline-block;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 8px;
+    background: #e9eff5;
+    color: #203047;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+.gk-btn:hover {
+    background: #dbe5ee;
+    color: #203047;
+}
+.danger-btn {
+    background: #c83f45;
+    color: white;
+}
+.danger-btn:hover {
+    background: #a92d34;
+    color: white;
+}
+</style>
+
+<div class="delete-page">
+    <section class="delete-card">
+        <div class="delete-icon">!</div>
+
+        <h1>Cancel This Booking?</h1>
+        <p>
+            Are you sure you want to delete this booking?
+            This action cannot be undone.
+        </p>
+
+        <div class="booking-summary">
+            <p><strong>Booking ID:</strong> #{{ booking.pk }}</p>
+            <p><strong>Package:</strong> {{ booking.get_package_display|default:booking.package }}</p>
+            <p><strong>Destination:</strong> {{ booking.destination }}</p>
+            <p><strong>Travel date:</strong> {{ booking.travel_date|date:"d M Y" }}</p>
+            <p><strong>Travelers:</strong> {{ booking.travelers }}</p>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="delete-actions">
+                <button type="submit" class="gk-btn danger-btn">
+                    Yes, Delete Booking
+                </button>
+
+                <a href="{% url 'booking_list' %}" class="gk-btn">
+                    Keep My Booking
+                </a>
+            </div>
+        </form>
+    </section>
+</div>
+{% endblock %}
